@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://b7obst4cul0j1"]
+
+[ext_resource type="Script" path="res://obstaculo.gd" id="1_obs"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_obs"]
+radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bola"]
+albedo_color = Color(0.85, 0.12, 0.12, 1)
+metallic = 0.3
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.6, 0.05, 0.05, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_bola"]
+material = SubResource("StandardMaterial3D_bola")
+radius = 0.38
+height = 0.76
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pico"]
+albedo_color = Color(0.2, 0.2, 0.22, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pico"]
+material = SubResource("StandardMaterial3D_pico")
+top_radius = 0.0
+bottom_radius = 0.12
+height = 0.35
+radial_segments = 8
+
+[node name="Obstaculo" type="Node3D"]
+script = ExtResource("1_obs")
+
+[node name="Ruta" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="Cuerpo" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cuerpo"]
+shape = SubResource("SphereShape3D_obs")
+
+[node name="Bola" type="MeshInstance3D" parent="Cuerpo"]
+mesh = SubResource("SphereMesh_bola")
+
+[node name="PicoArriba" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CylinderMesh_pico")
+
+[node name="PicoAbajo" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, -1, 0, -0.5, 0)
+mesh = SubResource("CylinderMesh_pico")
+
+[node name="PicoDer" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = SubResource("CylinderMesh_pico")
+
+[node name="PicoIzq" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("CylinderMesh_pico")
+
+[node name="PicoFrente" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.5)
+mesh = SubResource("CylinderMesh_pico")
+
+[node name="PicoAtras" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.5)
+mesh = SubResource("CylinderMesh_pico")
